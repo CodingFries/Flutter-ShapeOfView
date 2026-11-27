@@ -1,12 +1,20 @@
 name: shape_of_view_null_safe
-description: Give a custom shape to any flutter widget, Material Design 2 ready
+description: Give any Flutter widget a custom shape. Circle, rounded rect, cut corners, arc, diagonal, triangle, bubble, star, polygon, or your own path.
 version: 3.1.1
 #author: Florent Champigny <champigny.florent@gmail.com>
-homepage: https://github.com/awais-amjed/Flutter-ShapeOfView
+homepage: https://github.com/CodingFries/Flutter-ShapeOfView
+repository: https://github.com/CodingFries/Flutter-ShapeOfView
+issue_tracker: https://github.com/CodingFries/Flutter-ShapeOfView/issues
+topics:
+  - shape
+  - clip
+  - widget
+  - ui
+  - path
 
 environment:
   sdk: ^3.8.1
-  flutter: ">=1.17.0"
+  flutter: ">=3.32.0"
 
 dependencies:
   flutter:
@@ -18,6 +26,4 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
-
-  kenburns_nullsafety: ^1.0.1
 flutter:
