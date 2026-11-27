@@ -1,6 +1,6 @@
 name: shape_of_view_null_safe
 description: Give any Flutter widget a custom shape. Circle, rounded rect, cut corners, arc, diagonal, triangle, bubble, star, polygon, or your own path.
-version: 3.1.1
+version: 3.1.2
 #author: Florent Champigny <champigny.florent@gmail.com>
 homepage: https://github.com/CodingFries/Flutter-ShapeOfView
 repository: https://github.com/CodingFries/Flutter-ShapeOfView
