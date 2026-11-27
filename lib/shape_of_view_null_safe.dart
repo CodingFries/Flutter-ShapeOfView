@@ -193,6 +193,8 @@ class ShapeOfView extends StatelessWidget {
   /// The [elevation] defaults to 4.0 and creates a shadow effect.
   /// The [clipBehavior] defaults to [Clip.antiAlias] for smooth clipping.
   /// Optional [width] and [height] can constrain the container size.
+  ///
+  /// Throws an [AssertionError] if [shape] is null.
   const ShapeOfView({
     super.key,
     this.child,
@@ -201,15 +203,16 @@ class ShapeOfView extends StatelessWidget {
     this.clipBehavior = Clip.antiAlias,
     this.width,
     this.height,
-  });
+  }) : assert(
+         shape != null,
+         'ShapeOfView needs a shape, e.g. ShapeOfView(shape: CircleShape()).',
+       );
 
   /// Builds the widget tree for this [ShapeOfView].
   ///
   /// Creates a [Material] widget with a custom [ShapeOfViewBorder] that wraps
   /// the child widget. The Material provides elevation and clipping capabilities,
   /// while the Container applies size constraints.
-  ///
-  /// Throws an assertion error if [shape] is null.
   @override
   Widget build(BuildContext context) {
     return Material(

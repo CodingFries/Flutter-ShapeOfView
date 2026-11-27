@@ -91,4 +91,32 @@ void main() {
       expect(bounds.top, closeTo(0, 0.001));
     });
   });
+
+  group('missing arguments', () {
+    test('ShapeOfView without a shape says what is missing', () {
+      expect(
+        () => ShapeOfView(),
+        throwsA(
+          isA<AssertionError>().having(
+            (e) => e.message,
+            'message',
+            contains('ShapeOfView needs a shape'),
+          ),
+        ),
+      );
+    });
+
+    test('CustomShape without a builder says what is missing', () {
+      expect(
+        () => CustomShape(),
+        throwsA(
+          isA<AssertionError>().having(
+            (e) => e.message,
+            'message',
+            contains('CustomShape needs a builder'),
+          ),
+        ),
+      );
+    });
+  });
 }

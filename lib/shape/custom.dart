@@ -6,7 +6,15 @@ typedef ShapeBuilder = Path Function(Rect? rect);
 class CustomShape extends Shape {
   final ShapeBuilder? builder;
 
-  CustomShape({this.builder});
+  /// Creates a shape drawn by [builder], which gets the bounding rect and
+  /// returns the [Path] to draw.
+  ///
+  /// Throws an [AssertionError] if [builder] is null.
+  CustomShape({this.builder})
+    : assert(
+        builder != null,
+        'CustomShape needs a builder that returns the Path to draw.',
+      );
 
   @override
   Path build({Rect? rect, double? scale}) {
