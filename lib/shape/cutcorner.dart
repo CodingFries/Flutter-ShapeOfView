@@ -63,12 +63,13 @@ class CutCornerShape extends Shape {
   /// [rect] - The bounding rectangle that defines the drawing area.
   ///
   /// Returns a [Path] object with the cut corner shape's geometric outline.
-  /// Throws an exception if [borderRadius] is null.
+  /// If [borderRadius] is null, the corners are not cut.
   Path generatePath({required Rect rect}) {
-    final topLeftDiameter = max(borderRadius!.topLeft.x, 0);
-    final topRightDiameter = max(borderRadius!.topRight.x, 0);
-    final bottomLeftDiameter = max(borderRadius!.bottomLeft.x, 0);
-    final bottomRightDiameter = max(borderRadius!.bottomRight.x, 0);
+    final radius = borderRadius ?? BorderRadius.zero;
+    final topLeftDiameter = max(radius.topLeft.x, 0);
+    final topRightDiameter = max(radius.topRight.x, 0);
+    final bottomLeftDiameter = max(radius.bottomLeft.x, 0);
+    final bottomRightDiameter = max(radius.bottomRight.x, 0);
 
     return Path()
       ..moveTo(rect.left + topLeftDiameter, rect.top)
