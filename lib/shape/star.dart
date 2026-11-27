@@ -52,7 +52,14 @@ class StarShape extends Shape {
     for (int i = vertices + 1; i != 0; i--) {
       final double r = radius * (i % 2 + 1) / 2;
       final double omega = alpha * i;
-      path.lineTo((r * sin(omega)) + centerX, (r * cos(omega)) + centerY);
+      final double x = (r * sin(omega)) + centerX;
+      final double y = (r * cos(omega)) + centerY;
+      // Start at the first point; a lineTo here would start from (0, 0).
+      if (i == vertices + 1) {
+        path.moveTo(x, y);
+      } else {
+        path.lineTo(x, y);
+      }
     }
     path.close();
     return path;

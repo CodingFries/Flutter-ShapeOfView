@@ -76,4 +76,19 @@ void main() {
       });
     }
   });
+
+  group('StarShape', () {
+    test('path starts at a point of the star, not at (0, 0)', () {
+      // A 5-pointed star of radius 50, centred in a 200x100 rect. Its widest
+      // points are 50 * sin(72°) from the centre.
+      final path = StarShape(
+        noOfPoints: 5,
+      ).build(rect: const Rect.fromLTWH(0, 0, 200, 100));
+      final bounds = path.getBounds();
+
+      expect(bounds.left, closeTo(100 - 50 * 0.951057, 0.001));
+      expect(bounds.right, closeTo(100 + 50 * 0.951057, 0.001));
+      expect(bounds.top, closeTo(0, 0.001));
+    });
+  });
 }
