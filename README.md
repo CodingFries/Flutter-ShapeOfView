@@ -1,6 +1,6 @@
-# flutter_shape_of_view
+# shape_of_view_null_safe
 
-Give a custom shape to any flutter widget, Material Design 2 ready
+Give any Flutter widget a custom shape: circle, rounded rect, cut corners, arc, diagonal, triangle, bubble, star, polygon, or your own path.
 
 # Note
 
@@ -13,13 +13,19 @@ with added null safety.
 I reserve no rights to any of the content.
 Hopefully you don't sue me or anything :D I'm just trynna make this package null safe :)
 
-```
-dependencies:
-  shape_of_view: 
+## How to use
+
+Add the package:
+
+```sh
+flutter pub add shape_of_view_null_safe
 ```
 
-Give a custom shape to any android view
-Useful for Material Design 2
+Import it in your Dart file:
+
+```dart
+import 'package:shape_of_view_null_safe/shape_of_view_null_safe.dart';
+```
 
 [![screen](https://raw.githubusercontent.com/florent37/ShapeOfView/master/medias/shrine.gif)](https://www.github.com/florent37/ShapeOfView)
 [![screen](https://raw.githubusercontent.com/florent37/ShapeOfView/master/medias/sample_diagonal.gif)](https://www.github.com/florent37/ShapeOfView)
@@ -72,7 +78,7 @@ ShapeOfView(
 ```dart
 ShapeOfView(
   shape: CutCornerShape(
-     borderRadius: BorderRadius.circular(12);
+     borderRadius: BorderRadius.circular(12),
   ),
   child: ...
 ```
@@ -175,8 +181,10 @@ ShapeOfView(
 ShapeOfView(
   shape: CustomShape(
     builder: (rect) => Path()
-        ..moveTo(0, 0)
-        ..close()
+      ..moveTo(rect!.width / 2, 0)
+      ..lineTo(rect.width, rect.height)
+      ..lineTo(0, rect.height)
+      ..close(),
   ),
   child: ...,
 )
@@ -186,14 +194,15 @@ or extend Shape
 
 ```dart
 class MyShape extends Shape {
-
   @override
-  Path build({Rect rect, double scale}) {
+  Path build({Rect? rect, double? scale}) {
+    final size = rect!.size;
     return Path()
-       ..moveTo(0, 0)
-       ..close();
+      ..moveTo(size.width / 2, 0)
+      ..lineTo(size.width, size.height)
+      ..lineTo(0, size.height)
+      ..close();
   }
-
 }
 ```
 
@@ -205,12 +214,6 @@ ShapeOfView(
   child: ...,
 )
 ```
-
-## Getting Started with Flutter
-
-For help getting started with Flutter, view our 
-[online documentation](https://flutter.dev/docs), which offers tutorials, 
-samples, guidance on mobile development, and a full API reference.
 
 # License
 
