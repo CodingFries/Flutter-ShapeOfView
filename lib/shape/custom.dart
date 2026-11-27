@@ -14,6 +14,6 @@ class CustomShape extends Shape {
   }
 
   Path generatePath({Rect? rect}) {
-    return this.builder!(rect);
+    return builder!(rect);
   }
 }

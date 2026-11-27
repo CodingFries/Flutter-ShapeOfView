@@ -1,3 +1,7 @@
+// Enum values are UpperCamelCase for backward compatibility; renaming them
+// would break existing apps, so it waits for a major release.
+// ignore_for_file: constant_identifier_names
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -119,23 +123,21 @@ class BubbleShape extends Shape {
   ///
   /// Returns a [Path] object with the bubble's geometric outline including the arrow.
   Path generatePath({required Rect rect}) {
-    final Path path = new Path();
+    final Path path = Path();
 
     double topLeftDiameter = max(borderRadius, 0);
     double topRightDiameter = max(borderRadius, 0);
     double bottomLeftDiameter = max(borderRadius, 0);
     double bottomRightDiameter = max(borderRadius, 0);
 
-    final double spacingLeft = this.position == BubblePosition.Left
+    final double spacingLeft = position == BubblePosition.Left
         ? arrowHeight
         : 0;
-    final double spacingTop = this.position == BubblePosition.Top
+    final double spacingTop = position == BubblePosition.Top ? arrowHeight : 0;
+    final double spacingRight = position == BubblePosition.Right
         ? arrowHeight
         : 0;
-    final double spacingRight = this.position == BubblePosition.Right
-        ? arrowHeight
-        : 0;
-    final double spacingBottom = this.position == BubblePosition.Bottom
+    final double spacingBottom = position == BubblePosition.Bottom
         ? arrowHeight
         : 0;
 

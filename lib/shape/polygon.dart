@@ -45,7 +45,7 @@ class PolygonShape extends Shape {
     final double centerX = width / 2;
     final double centerY = height / 2;
 
-    final Path polygonPath = new Path();
+    final Path polygonPath = Path();
     polygonPath.moveTo(
       (centerX + radius * cos(0)),
       (centerY + radius * sin(0)),

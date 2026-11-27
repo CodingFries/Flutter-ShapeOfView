@@ -1,3 +1,7 @@
+// Enum values are UpperCamelCase for backward compatibility; renaming them
+// would break existing apps, so it waits for a major release.
+// ignore_for_file: constant_identifier_names
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -147,11 +151,11 @@ class DiagonalShape extends Shape {
     final width = rect.width;
     final height = rect.height;
 
-    final double diagonalAngleRadAbs = this.angle.angleRadians.abs();
-    final bool isDirectionLeft = this.direction == DiagonalDirection.Left;
+    final double diagonalAngleRadAbs = angle.angleRadians.abs();
+    final bool isDirectionLeft = direction == DiagonalDirection.Left;
     final double perpendicularHeight = (rect.width * tan(diagonalAngleRadAbs));
 
-    switch (this.position) {
+    switch (position) {
       case DiagonalPosition.Bottom:
         if (isDirectionLeft) {
           path.moveTo(0, 0);

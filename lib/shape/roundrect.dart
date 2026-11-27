@@ -22,8 +22,8 @@ class RoundRectShape extends Shape with BorderShape {
     this.borderWidth = 0.0,
     this.borderColor = const Color(0xffffffff),
   }) {
-    this.borderPaint.isAntiAlias = true;
-    this.borderPaint.style = PaintingStyle.stroke;
+    borderPaint.isAntiAlias = true;
+    borderPaint.style = PaintingStyle.stroke;
   }
 
   @override
@@ -145,7 +145,7 @@ class RoundRectShape extends Shape with BorderShape {
   /// [rect] - The bounding rectangle that defines the drawing area.
   @override
   void drawBorder(Canvas canvas, Rect rect) {
-    if (this.borderWidth > 0) {
+    if (borderWidth > 0) {
       borderPaint.strokeWidth = borderWidth;
       borderPaint.color = borderColor;
       canvas.drawPath(generatePath(useBezier: false, rect: rect), borderPaint);

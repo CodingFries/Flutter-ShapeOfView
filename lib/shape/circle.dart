@@ -46,8 +46,8 @@ class CircleShape extends Shape with BorderShape {
   /// [borderWidth] - Width of the border stroke. Defaults to 0 (no border).
   /// [borderColor] - Color of the border. Defaults to [Colors.white].
   CircleShape({this.borderWidth = 0, this.borderColor = Colors.white}) {
-    this.borderPaint.isAntiAlias = true;
-    this.borderPaint.style = PaintingStyle.stroke;
+    borderPaint.isAntiAlias = true;
+    borderPaint.style = PaintingStyle.stroke;
   }
 
   /// Builds the geometric path for this circle shape.
@@ -90,9 +90,9 @@ class CircleShape extends Shape with BorderShape {
   /// [rect] - The bounding rectangle that defines the drawing area.
   @override
   void drawBorder(Canvas canvas, Rect rect) {
-    if (this.borderWidth > 0) {
-      borderPaint.color = this.borderColor;
-      borderPaint.strokeWidth = this.borderWidth;
+    if (borderWidth > 0) {
+      borderPaint.color = borderColor;
+      borderPaint.strokeWidth = borderWidth;
       canvas.drawCircle(
         rect.center,
         min(

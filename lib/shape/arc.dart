@@ -1,3 +1,7 @@
+// Enum values are UpperCamelCase for backward compatibility; renaming them
+// would break existing apps, so it waits for a major release.
+// ignore_for_file: constant_identifier_names
+
 import 'package:flutter/material.dart';
 import 'package:shape_of_view_null_safe/shape_of_view_null_safe.dart';
 
@@ -39,7 +43,7 @@ class ArcShape extends Shape {
   /// Returns a [Path] object with the arc shape's geometric outline.
   Path generatePath(Rect rect, double? scale) {
     final size = rect.size;
-    switch (this.position) {
+    switch (position) {
       case ArcPosition.Top:
         if (direction == ArcDirection.Outside) {
           return Path()

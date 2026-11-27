@@ -52,7 +52,7 @@ class ShapeOfViewBorder extends ShapeBorder {
   ///
   /// The [shape] parameter is required and defines the geometric outline
   /// of the border.
-  ShapeOfViewBorder({required this.shape});
+  const ShapeOfViewBorder({required this.shape});
 
   /// Returns the dimensions of the border.
   ///
@@ -193,15 +193,15 @@ class ShapeOfView extends StatelessWidget {
   /// The [elevation] defaults to 4.0 and creates a shadow effect.
   /// The [clipBehavior] defaults to [Clip.antiAlias] for smooth clipping.
   /// Optional [width] and [height] can constrain the container size.
-  ShapeOfView({
-    Key? key,
+  const ShapeOfView({
+    super.key,
     this.child,
     this.elevation = 4,
     this.shape,
     this.clipBehavior = Clip.antiAlias,
     this.width,
     this.height,
-  }) : super(key: key);
+  });
 
   /// Builds the widget tree for this [ShapeOfView].
   ///
@@ -213,14 +213,13 @@ class ShapeOfView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      shape: ShapeOfViewBorder(shape: this.shape!),
-      clipBehavior: this.clipBehavior,
-      elevation: this.elevation,
-      child: Container(
-        height: this.height,
-        width: this.width,
-        child: this.child,
-      ),
+      shape: ShapeOfViewBorder(shape: shape!),
+      clipBehavior: clipBehavior,
+      elevation: elevation,
+      // A Container, not a SizedBox: with no child it fills the available
+      // space, which a SizedBox would not.
+      // ignore: sized_box_for_whitespace
+      child: Container(height: height, width: width, child: child),
     );
   }
 }
