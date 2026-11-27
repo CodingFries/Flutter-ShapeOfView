@@ -98,10 +98,15 @@ class ShapeOfViewBorder extends ShapeBorder {
   /// Returns the outer path of the border.
   ///
   /// This delegates to the underlying [shape] to build its geometric path
-  /// within the given rectangle with a scale factor of 1.
+  /// with a scale factor of 1. The shape is built in a rectangle of the same
+  /// size at (0, 0), then moved to [rect], so shapes that draw from (0, 0)
+  /// also work where [rect] is not at the origin (e.g. in a
+  /// [ShapeDecoration]).
   @override
   Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
-    return shape.build(rect: rect, scale: 1);
+    return shape
+        .build(rect: Offset.zero & rect.size, scale: 1)
+        .shift(rect.topLeft);
   }
 
   /// Paints the border on the given canvas.

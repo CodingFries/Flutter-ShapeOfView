@@ -43,4 +43,37 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  group('ShapeOfViewBorder', () {
+    final shapes = <String, Shape>{
+      'RoundRectShape': RoundRectShape(),
+      'CutCornerShape': CutCornerShape(borderRadius: BorderRadius.circular(8)),
+      'BubbleShape': BubbleShape(),
+      'CircleShape': CircleShape(),
+      'ArcShape': ArcShape(),
+      'DiagonalShape': DiagonalShape(),
+      'PolygonShape': PolygonShape(),
+      'StarShape': StarShape(noOfPoints: 5),
+      'TriangleShape': TriangleShape(),
+      'CustomShape': CustomShape(
+        builder: (rect) => Path()..addRect(Offset.zero & rect!.size),
+      ),
+    };
+
+    // ShapeDecoration, Ink and others pass the widget's position, not (0, 0).
+    const rect = Rect.fromLTWH(100, 200, 90, 90);
+
+    for (final MapEntry(key: name, value: shape) in shapes.entries) {
+      test('draws $name inside a rect that is not at the origin', () {
+        final path = ShapeOfViewBorder(shape: shape).getOuterPath(rect);
+
+        expect(rect.inflate(0.01).contains(path.getBounds().topLeft), isTrue);
+        expect(
+          rect.inflate(0.01).contains(path.getBounds().bottomRight),
+          isTrue,
+        );
+        expect(path.contains(rect.center), isTrue);
+      });
+    }
+  });
 }
